@@ -1,0 +1,8 @@
+UNION 0 1 merged
+UNION 2 3 merged
+UNION 1 2 merged
+CONNECTED 0 3 YES
+FIND 3 0
+SIZE 3 4
+COUNT 2
+UNION 0 3 already

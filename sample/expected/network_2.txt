@@ -1,0 +1,7 @@
+WEAK u=0 v=0 result=YES
+REACH u=0 v=0 result=YES
+STRONG result=YES
+BROADCAST source=0 times=[0]
+MULTI_BROADCAST sources=1 times=[0]
+STRONG result=YES
+BROADCAST source=0 times=[0]

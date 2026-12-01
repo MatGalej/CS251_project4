@@ -1,0 +1,70 @@
+#pragma once
+
+#include <vector>
+
+#include "DirectedGraph.hpp"
+#include "UnionFind.hpp"
+
+// Part 3: CampusLink communication network analyzer.
+// The Part 1 UnionFind maintains weakly connected components.
+// The Part 2 DirectedGraph maintains directed communication links.
+// No LLM use is allowed on this part.
+class NetworkAnalyzer {
+public:
+    explicit NetworkAnalyzer(int n)
+        : groups_(n), graph_(n) {}
+
+    // Adds a directed link u -> v to the graph and merges u and v
+    // in Union-Find, ignoring the direction of the link.
+    void add_link(int u, int v) {
+        // TODO
+    }
+
+    // Returns whether u and v belong to the same component when
+    // all communication-link directions are ignored.
+    // Must use UnionFind::connected.
+    bool weakly_connected(int u, int v) {
+        // TODO
+        return false;
+    }
+
+    // Returns whether v is reachable from u by following
+    // directed communication links.
+    // Must use the graph's reachability operation.
+    bool can_reach(int u, int v) const {
+        // TODO
+        return false;
+    }
+
+    // Returns whether every building can reach every other building
+    // by following directed communication links.
+    // Must take O(n + m) time or better.
+    bool strongly_connected() const {
+        // TODO
+        return false;
+    }
+
+    // Returns the earliest time each building receives an alert
+    // originating from source. Unreachable buildings have time -1.
+    // Must use BFS and take O(n + m) time.
+    std::vector<int> broadcast_times(int source) const {
+        // TODO
+        return {};
+    }
+
+    // Returns the earliest time each building receives an alert
+    // from any of the simultaneous sources.
+    // Duplicate sources must not affect the result.
+    // Must use multi-source BFS and take O(n + m + k) time.
+    std::vector<int> multi_source_broadcast(
+        const std::vector<int>& sources) const {
+        // TODO
+        return {};
+    }
+
+private:
+    UnionFind groups_;
+    DirectedGraph graph_;
+
+    // You may add private helper methods below.
+};

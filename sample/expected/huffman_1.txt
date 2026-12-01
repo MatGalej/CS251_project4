@@ -1,0 +1,8 @@
+BUILT symbols=3 length=4
+CODES 3
+A 0
+B 10
+C 11
+ENCODED 11010
+DECODED CAB
+STATS original_bits=32 encoded_bits=6

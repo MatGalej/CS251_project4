@@ -1,0 +1,96 @@
+WEAK u=8 v=62 result=NO
+WEAK u=10 v=29 result=NO
+REACH u=83 v=87 result=NO
+BROADCAST source=61 times=[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]
+WEAK u=64 v=87 result=NO
+REACH u=3 v=3 result=YES
+REACH u=92 v=54 result=NO
+STRONG result=NO
+WEAK u=22 v=92 result=NO
+WEAK u=61 v=56 result=NO
+WEAK u=46 v=28 result=YES
+MULTI_BROADCAST sources=16 times=[-1,-1,1,4,-1,2,2,0,-1,-1,2,1,-1,-1,1,-1,-1,2,-1,1,-1,-1,-1,0,-1,-1,-1,-1,-1,-1,1,-1,-1,-1,-1,5,0,0,-1,0,1,-1,-1,-1,-1,-1,-1,1,0,-1,-1,-1,-1,3,-1,3,-1,-1,-1,-1,-1,-1,-1,-1,-1,2,-1,1,-1,0,0,-1,-1,-1,-1,-1,4,-1,-1,-1,-1,-1,0,-1,1,-1,-1,0,-1,-1,0,0,0,-1,0,-1,0,-1,-1,0]
+STRONG result=NO
+REACH u=29 v=74 result=NO
+WEAK u=73 v=57 result=NO
+REACH u=27 v=27 result=YES
+WEAK u=83 v=63 result=YES
+WEAK u=34 v=38 result=NO
+STRONG result=NO
+WEAK u=85 v=71 result=YES
+WEAK u=16 v=77 result=YES
+WEAK u=74 v=41 result=YES
+WEAK u=35 v=23 result=YES
+STRONG result=NO
+WEAK u=93 v=45 result=YES
+STRONG result=NO
+STRONG result=NO
+WEAK u=85 v=28 result=YES
+REACH u=29 v=29 result=YES
+WEAK u=47 v=69 result=YES
+WEAK u=91 v=57 result=YES
+WEAK u=26 v=96 result=YES
+WEAK u=32 v=15 result=YES
+MULTI_BROADCAST sources=6 times=[1,3,4,5,-1,2,3,2,1,4,1,3,3,1,0,0,4,1,1,5,-1,2,2,3,-1,3,0,-1,6,-1,3,5,4,2,2,3,2,1,5,-1,3,-1,-1,-1,3,-1,-1,2,-1,1,-1,5,-1,4,-1,2,5,3,4,3,-1,2,3,-1,-1,4,-1,3,-1,-1,3,-1,4,5,5,-1,4,-1,4,-1,0,2,5,5,-1,5,-1,3,-1,4,0,4,4,3,2,2,3,-1,0,2]
+WEAK u=80 v=77 result=YES
+REACH u=5 v=95 result=YES
+WEAK u=44 v=14 result=YES
+WEAK u=77 v=20 result=YES
+WEAK u=16 v=28 result=YES
+BROADCAST source=64 times=[1,8,4,5,7,5,3,8,7,6,7,7,3,8,6,7,8,7,6,9,-1,2,8,7,-1,7,8,8,4,8,6,6,6,6,9,6,2,5,6,8,3,-1,8,-1,7,-1,7,5,5,7,-1,7,7,4,10,6,7,7,4,7,-1,7,5,10,0,5,8,7,-1,-1,5,7,6,5,5,-1,5,8,4,9,6,8,6,5,8,5,8,8,7,6,-1,8,8,5,6,6,5,7,7,7]
+REACH u=47 v=6 result=YES
+REACH u=37 v=37 result=YES
+MULTI_BROADCAST sources=7 times=[4,5,2,3,5,3,1,6,5,4,5,5,1,6,4,5,6,5,4,4,-1,5,6,5,-1,5,6,6,2,6,4,4,4,4,7,4,0,3,4,6,1,-1,6,7,5,-1,5,3,3,5,6,4,5,2,8,4,5,5,2,5,-1,5,3,5,5,3,6,5,-1,4,3,5,4,3,3,-1,3,6,2,4,4,3,4,3,4,3,6,6,5,4,3,6,6,3,4,4,3,5,5,5]
+WEAK u=89 v=78 result=YES
+WEAK u=91 v=47 result=YES
+STRONG result=NO
+BROADCAST source=82 times=[5,4,4,5,4,3,3,5,5,6,4,4,4,3,3,6,4,4,1,4,-1,6,6,7,-1,5,6,7,5,6,5,6,6,6,4,3,4,5,1,5,4,-1,3,4,6,-1,2,4,6,5,5,5,7,4,5,4,6,5,5,4,-1,3,5,6,6,4,5,5,-1,5,4,6,5,5,5,-1,5,3,5,5,5,4,0,3,5,4,5,5,4,5,5,8,8,5,6,3,6,2,2,4]
+STRONG result=NO
+WEAK u=62 v=85 result=YES
+BROADCAST source=79 times=[3,5,6,6,6,4,5,4,3,6,3,5,5,3,5,4,6,5,3,5,-1,2,4,5,-1,5,3,4,3,6,5,5,6,4,4,5,4,3,4,6,2,-1,5,4,5,-1,4,4,5,3,4,4,7,6,5,4,3,4,3,5,-1,4,5,1,6,4,5,5,-1,5,4,3,5,3,7,-1,5,5,4,0,2,4,3,5,6,5,2,4,6,5,7,6,6,5,4,4,2,4,5,4]
+WEAK u=20 v=44 result=YES
+REACH u=38 v=0 result=YES
+WEAK u=95 v=88 result=YES
+REACH u=39 v=94 result=NO
+STRONG result=NO
+WEAK u=54 v=55 result=YES
+REACH u=25 v=19 result=YES
+WEAK u=78 v=9 result=YES
+MULTI_BROADCAST sources=100 times=[0,1,0,0,2,1,1,1,0,0,0,1,0,1,0,0,0,1,0,2,0,0,0,0,0,0,0,2,0,0,0,0,1,1,0,1,1,1,0,2,0,1,2,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,1,1,0,0,1,1,0,1,0,0,1,0,1,0,0,0,0,0,1,0,0,0,2,0,0,1,1,0,1,0,1,1,0,1]
+WEAK u=30 v=87 result=YES
+WEAK u=65 v=28 result=YES
+REACH u=9 v=9 result=YES
+WEAK u=52 v=82 result=YES
+MULTI_BROADCAST sources=40 times=[0,1,0,2,2,0,1,2,1,2,1,0,1,1,1,1,0,1,1,1,-1,1,0,1,1,1,0,0,1,2,0,1,1,1,2,1,0,1,1,0,0,1,2,2,1,-1,2,0,0,1,1,1,0,1,0,1,0,1,0,2,-1,2,1,1,1,1,2,0,0,1,0,0,0,0,0,2,1,1,1,1,0,1,0,0,0,1,2,1,2,0,2,1,0,0,0,2,0,1,0,0]
+WEAK u=40 v=81 result=YES
+WEAK u=88 v=3 result=YES
+REACH u=9 v=35 result=YES
+WEAK u=74 v=62 result=YES
+WEAK u=1 v=99 result=YES
+WEAK u=64 v=4 result=YES
+WEAK u=81 v=13 result=YES
+REACH u=80 v=80 result=YES
+STRONG result=NO
+WEAK u=84 v=41 result=YES
+WEAK u=62 v=52 result=YES
+WEAK u=94 v=26 result=YES
+WEAK u=85 v=58 result=YES
+REACH u=17 v=17 result=YES
+WEAK u=96 v=90 result=YES
+WEAK u=63 v=29 result=YES
+WEAK u=57 v=53 result=YES
+REACH u=8 v=44 result=YES
+WEAK u=75 v=24 result=YES
+WEAK u=3 v=85 result=YES
+BROADCAST source=3 times=[4,3,2,0,2,2,2,3,3,2,2,2,3,3,3,3,3,4,4,4,5,2,4,3,3,4,3,4,3,4,3,3,3,2,3,1,2,2,3,3,3,4,5,3,2,4,4,3,2,3,4,4,3,3,2,3,3,2,4,3,4,2,2,3,3,3,3,3,3,4,3,3,2,3,3,3,2,3,4,2,3,1,3,1,3,2,3,3,2,3,3,3,4,2,1,3,3,4,3,4]
+WEAK u=44 v=94 result=YES
+REACH u=94 v=92 result=YES
+REACH u=45 v=29 result=YES
+BROADCAST source=30 times=[2,2,3,4,3,3,2,3,2,2,3,2,3,4,3,3,3,3,3,3,3,3,4,3,3,3,4,4,3,2,0,3,1,2,3,2,2,2,3,1,3,3,3,3,2,3,2,3,3,3,3,3,3,3,2,3,2,4,2,3,3,2,3,3,1,1,4,2,3,4,3,3,3,4,3,2,2,3,3,3,2,2,2,2,3,3,4,2,3,2,3,3,4,1,3,3,2,2,3,1]
+REACH u=76 v=71 result=YES
+WEAK u=72 v=95 result=YES
+WEAK u=94 v=82 result=YES
+WEAK u=59 v=78 result=YES
+WEAK u=57 v=85 result=YES
+MULTI_BROADCAST sources=6 times=[2,2,2,2,1,1,2,1,1,0,0,2,2,2,2,2,2,2,2,2,3,2,1,2,3,2,2,2,0,2,1,2,2,2,2,3,3,1,2,2,2,2,3,3,2,1,3,2,3,0,1,1,1,1,3,1,2,0,0,2,1,1,1,2,2,1,2,1,1,2,1,2,2,2,2,2,2,2,3,2,2,1,1,2,2,1,2,1,1,3,2,1,3,2,2,2,1,2,3,2]
+WEAK u=79 v=69 result=YES

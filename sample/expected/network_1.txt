@@ -1,0 +1,10 @@
+WEAK u=0 v=4 result=YES
+REACH u=0 v=4 result=NO
+REACH u=3 v=2 result=YES
+BROADCAST source=0 times=[0,1,2,-1,-1]
+MULTI_BROADCAST sources=2 times=[0,1,1,0,1]
+STRONG result=NO
+STRONG result=NO
+BROADCAST source=0 times=[0,1,2,3,4]
+STRONG result=YES
+WEAK u=2 v=4 result=YES

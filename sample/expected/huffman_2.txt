@@ -1,0 +1,6 @@
+BUILT symbols=1 length=1
+CODES 1
+A 0
+ENCODED 0000
+DECODED AAAAAA
+STATS original_bits=8 encoded_bits=1
