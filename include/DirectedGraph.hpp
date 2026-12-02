@@ -82,7 +82,7 @@ public:
     // Returns whether target is reachable from source by directed edges.
     bool reachable(int source, int target) const {
         if (source == target) {
-            return false;
+            return true;
         }
 
         vector<char> visited(adjacency_.size(), 0);
@@ -124,7 +124,6 @@ public:
     }
 
     // Provided read-only access to outgoing neighbors.
-    // Used by Part 3 for broadcast simulation. Do not modify.
     const vector<int>& neighbors(int u) const {
         return adjacency_[u];
     }

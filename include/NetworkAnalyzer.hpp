@@ -11,6 +11,8 @@
 #include "DirectedGraph.hpp"
 #include "UnionFind.hpp"
 
+using namespace std;
+
 // Part 3: CampusLink communication network analyzer.
 // The Part 1 UnionFind maintains weakly connected components.
 // The Part 2 DirectedGraph maintains directed communication links.
@@ -53,7 +55,7 @@ public:
     // Returns the earliest time each building receives an alert
     // originating from source. Unreachable buildings have time -1.
     // Must use BFS and take O(n + m) time.
-    std::vector<int> broadcast_times(int source) const {
+    vector<int> broadcast_times(int source) const {
         // TODO
         return {};
     }
@@ -62,8 +64,8 @@ public:
     // from any of the simultaneous sources.
     // Duplicate sources must not affect the result.
     // Must use multi-source BFS and take O(n + m + k) time.
-    std::vector<int> multi_source_broadcast(
-        const std::vector<int>& sources) const {
+    vector<int> multi_source_broadcast(
+        const vector<int>& sources) const {
         // TODO
         return {};
     }
