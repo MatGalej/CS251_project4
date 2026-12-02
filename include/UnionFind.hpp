@@ -40,18 +40,28 @@ public:
      * FUNCTION DESCRIPTION HERE
      */
 
-    bool unite(int a, int b) {
+    bool unite(int a, int b) { // Where p = a, q = b
         int idp = find(a);
         int idq = find(b);
+
         if (idp == idq) {
             return false;
         }
+
+        for (int i = 0; i < id_.size(); i++) {
+            if (id_[i] == idq) {
+                id_[i] = idp;
+            }
+        }
+        component_count_--;
+        return true;
     }
 
     // Returns whether a and b have the same component identifier.
     /*
      * FUNCTION DESCRIPTION HERE
      */
+    
     bool connected(int a, int b) {
         return find(a) == find(b);
     }
