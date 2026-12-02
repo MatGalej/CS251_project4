@@ -9,6 +9,8 @@
 #include <cstddef>
 #include <vector>
 
+using namespace std;
+
 // Part 2: CampusLink directed communication graph.
 // This implementation compiles but contains four logical errors.
 // Repair the errors by hand without rewriting the class, changing the
@@ -26,11 +28,11 @@ public:
     }
 
     // Returns breadth-first discovery order from start.
-    std::vector<int> bfs(int start) const {
-        std::vector<int> order;
-        std::vector<char> visited(adjacency_.size(), 0);
-        std::vector<int> pending;
-        std::size_t head = 0;
+    vector<int> bfs(int start) const {
+        vector<int> order;
+        vector<char> visited(adjacency_.size(), 0);
+        vector<int> pending;
+        size_t head = 0;
 
         pending.push_back(start);
 
@@ -50,11 +52,11 @@ public:
 
     // Returns DFS preorder, examining neighbors in insertion order.
     // Uses explicit traversal state to avoid deep recursion.
-    std::vector<int> dfs(int start) const {
-        std::vector<int> order;
-        std::vector<char> visited(adjacency_.size(), 0);
-        std::vector<std::size_t> next_neighbor(adjacency_.size(), 0);
-        std::vector<int> active;
+    vector<int> dfs(int start) const {
+        vector<int> order;
+        vector<char> visited(adjacency_.size(), 0);
+        vector<size_t> next_neighbor(adjacency_.size(), 0);
+        vector<int> active;
 
         active.push_back(start);
         visited[start] = 1;
@@ -83,8 +85,8 @@ public:
             return false;
         }
 
-        std::vector<char> visited(adjacency_.size(), 0);
-        std::vector<int> pending;
+        vector<char> visited(adjacency_.size(), 0);
+        vector<int> pending;
         pending.push_back(source);
         visited[source] = 1;
 
@@ -123,10 +125,10 @@ public:
 
     // Provided read-only access to outgoing neighbors.
     // Used by Part 3 for broadcast simulation. Do not modify.
-    const std::vector<int>& neighbors(int u) const {
+    const vector<int>& neighbors(int u) const {
         return adjacency_[u];
     }
     
 private:
-    std::vector<std::vector<int>> adjacency_;
+    vector<vector<int>> adjacency_;
 };
