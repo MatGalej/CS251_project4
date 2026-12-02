@@ -1,7 +1,7 @@
 /*
  * DirectedGraph.hpp
  * Author: Matthew Galej
- * November 6th, 2026
+ * December 4th, 2026
  */
 
 #pragma once
@@ -113,7 +113,7 @@ public:
     DirectedGraph transpose() const {
         DirectedGraph reversed(vertex_count());
 
-        for (int u = vertex_count() - 1; u >= 0; --u) {
+        for (int u = 0; u < vertex_count(); ++u) {
             for (int v : adjacency_[u]) {
                 reversed.add_edge(v, u);
             }

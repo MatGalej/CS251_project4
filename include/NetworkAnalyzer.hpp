@@ -25,31 +25,30 @@ public:
     // Adds a directed link u -> v to the graph and merges u and v
     // in Union-Find, ignoring the direction of the link.
     void add_link(int u, int v) {
-        // TODO
+        graph_.add_edge(u, v);
+        groups_.unite(u,v);
     }
 
     // Returns whether u and v belong to the same component when
     // all communication-link directions are ignored.
     // Must use UnionFind::connected.
     bool weakly_connected(int u, int v) {
-        // TODO
-        return false;
+        return groups_.connected(u,v);
     }
 
     // Returns whether v is reachable from u by following
     // directed communication links.
     // Must use the graph's reachability operation.
     bool can_reach(int u, int v) const {
-        // TODO
-        return false;
+        return graph_.reachable(u, v);
     }
 
     // Returns whether every building can reach every other building
     // by following directed communication links.
     // Must take O(n + m) time or better.
     bool strongly_connected() const {
-        // TODO
-        return false;
+        DirectedGraph reversed = graph_.transpose();
+        return false; 
     }
 
     // Returns the earliest time each building receives an alert
