@@ -35,6 +35,7 @@ public:
         size_t head = 0;
 
         pending.push_back(start);
+        visited[start] = 1;
 
         while (head < pending.size()) {
             int current = pending[head++];
@@ -43,6 +44,7 @@ public:
 
             for (int next : adjacency_[current]) {
                 if (!visited[next]) {
+                    visited[next] = 1;
                     pending.push_back(next);
                 }
             }
@@ -69,7 +71,7 @@ public:
                 continue;
             }
 
-            int next = adjacency_[current][adjacency_[current].size() - 1 - next_neighbor[current]++];
+            int next = adjacency_[current][next_neighbor[current]++];
             if (!visited[next]) {
                 visited[next] = 1;
                 order.push_back(next);
