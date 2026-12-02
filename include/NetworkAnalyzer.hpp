@@ -1,3 +1,9 @@
+/*
+ * NetworkAnalyzer.hpp
+ * Author: Matthew Galej
+ * December 4th, 2026
+ */
+
 #pragma once
 
 #include <vector>
@@ -8,7 +14,7 @@
 // Part 3: CampusLink communication network analyzer.
 // The Part 1 UnionFind maintains weakly connected components.
 // The Part 2 DirectedGraph maintains directed communication links.
-// No LLM use is allowed on this part.
+
 class NetworkAnalyzer {
 public:
     explicit NetworkAnalyzer(int n)

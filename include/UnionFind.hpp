@@ -1,65 +1,88 @@
+/*
+ * UnionFind.hpp
+ * Author: Matthew Galej
+ * December 4th, 2026
+ */
+
 #pragma once
 
 #include <vector>
 
-// Part 1: CampusLink connected network groups.
-// Implement both Quick Find and Weighted Quick Union with Path Compression.
-// Communication-link directions are ignored in this part.
-// No LLM use is allowed on this part.
+using namespace std;
 
 // Quick Find stores the component identifier of each building directly.
 class QuickFind {
 public:
+
     // Creates n singleton components identified by 0 through n - 1.
-    explicit QuickFind(int n)
-        : id_(n), component_count_(n) {
-        // TODO: Initialize id_[x] = x for every building x.
+    /*
+     * FUNCTION DESCRIPTION HERE
+     */
+
+    explicit QuickFind(int n) : id_(n), component_count_(n) {
+        for (int i = 0; i < n; i++) {
+            id_[i] = i;
+        }
     }
 
     // Returns the component identifier of x in O(1) time.
+    /*
+     * FUNCTION DESCRIPTION HERE
+     */
+
     int find(int x) {
-        // TODO
-        (void)x;
-        return -1;
+        return id_[x];
     }
 
     // Changes every occurrence of id_[b] to id_[a].
     // Returns true if two distinct components were merged, false otherwise.
+    /*
+     * FUNCTION DESCRIPTION HERE
+     */
+
     bool unite(int a, int b) {
-        // TODO
-        (void)a;
-        (void)b;
-        return false;
+        int idp = find(a);
+        int idq = find(b);
+        if (idp == idq) {
+            return false;
+        }
     }
 
     // Returns whether a and b have the same component identifier.
+    /*
+     * FUNCTION DESCRIPTION HERE
+     */
     bool connected(int a, int b) {
-        // TODO
-        (void)a;
-        (void)b;
-        return false;
+        return find(a) == find(b);
     }
 
     // Returns the number of buildings in x's component.
+    /*
+     * FUNCTION DESCRIPTION HERE
+     */
+
     int component_size(int x) {
-        // TODO
-        (void)x;
-        return 0;
+        int comp_count = 0;
+        for (int i = 0; i < id_.size(); i++) {
+            if (id_[i] == id_[x]) {
+                comp_count++;
+            }
+        }
+        return comp_count;
     }
 
     // Returns the current number of distinct components.
     int component_count() const {
-        // TODO
-        return 0;
+        return component_count_;
     }
 
     // Provided read-only inspection interface. Do not modify.
-    const std::vector<int>& ids() const {
+    const vector<int>& ids() const {
         return id_;
     }
 
 private:
-    std::vector<int> id_;
+    vector<int> id_;
     int component_count_;
 
     // You may add private helper methods below.
@@ -107,18 +130,18 @@ public:
         return 0;
     }
 
-    // Provided read-only inspection interfaces. Do not modify.
-    const std::vector<int>& parents() const {
+    // Getter Functions for the private variables
+    const vector<int>& parents() const {
         return parent_;
     }
 
-    const std::vector<int>& sizes() const {
+    const vector<int>& sizes() const {
         return size_;
     }
 
 private:
-    std::vector<int> parent_;
-    std::vector<int> size_;
+    vector<int> parent_;
+    vector<int> size_;
     int component_count_;
 
     // You may add private helper methods below.

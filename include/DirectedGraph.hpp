@@ -1,3 +1,9 @@
+/*
+ * DirectedGraph.hpp
+ * Author: Matthew Galej
+ * November 6th, 2026
+ */
+
 #pragma once
 
 #include <cstddef>
@@ -7,8 +13,7 @@
 // This implementation compiles but contains four logical errors.
 // Repair the errors by hand without rewriting the class, changing the
 // public interface, or replacing the adjacency-list representation.
-// No LLM use is allowed on this part.
-//
+
 // Stores outgoing edges in insertion order. Repeated edges and self-loops
 // are allowed. Traversals must visit each reachable vertex exactly once.
 class DirectedGraph {
