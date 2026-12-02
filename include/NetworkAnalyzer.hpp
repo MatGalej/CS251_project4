@@ -47,16 +47,22 @@ public:
     // by following directed communication links.
     // Must take O(n + m) time or better.
     bool strongly_connected() const {
-        DirectedGraph reversed = graph_.transpose();
-        return false; 
+        vector<int> visited_nodes_G = graph_.dfs(0);
+        vector<int> visited_nodes_G_prime = graph_.transpose().dfs(0);
+        return ((visited_nodes_G.size() == graph_.vertex_count())
+            && (visited_nodes_G_prime.size() == graph_.vertex_count()));
     }
 
     // Returns the earliest time each building receives an alert
     // originating from source. Unreachable buildings have time -1.
     // Must use BFS and take O(n + m) time.
     vector<int> broadcast_times(int source) const {
-        // TODO
-        return {};
+        vector<int> visited_nodes = graph_.bfs(source);
+        vector<int> times = {};
+
+        // TODO: Add comparison logic here
+
+        return times;
     }
 
     // Returns the earliest time each building receives an alert
