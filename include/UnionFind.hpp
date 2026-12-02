@@ -10,34 +10,35 @@
 
 using namespace std;
 
-// Quick Find stores the component identifier of each building directly.
 class QuickFind {
 public:
 
-    // Creates n singleton components identified by 0 through n - 1.
     /*
-     * FUNCTION DESCRIPTION HERE
+     * This constructor, given the number of elements n, constructs a QuickFind object. It does so by initializing
+     * an id_ vector to a size of n, and creating singleton elements for each n. It also initializes a component_count
+     * size equal to n.
      */
 
     explicit QuickFind(int n) : id_(n), component_count_(n) {
         for (int i = 0; i < n; i++) {
             id_[i] = i;
         }
-    }
+    } // QuickFind()
 
-    // Returns the component identifier of x in O(1) time.
     /*
-     * FUNCTION DESCRIPTION HERE
+     * This function, given a component index x, RETURNS the components identifier
+     * by calling id_[x].
      */
 
     int find(int x) {
         return id_[x];
-    }
+    } // find()
 
-    // Changes every occurrence of id_[b] to id_[a].
-    // Returns true if two distinct components were merged, false otherwise.
     /*
-     * FUNCTION DESCRIPTION HERE
+     * This function, given element indices a and b, is used to merge 2 sets together. It does so by first
+     * getting the identifier idp and idq. EXITS if idp == idq. For each element in id_, if that element
+     * matches the identifier associated with b, the element identifier is set to a's identifier. RETURNS true
+     * if a union was performed, and false otherwise.
      */
 
     bool unite(int a, int b) { // Where p = a, q = b
@@ -55,20 +56,22 @@ public:
         }
         component_count_--;
         return true;
-    }
+    } // unite()
 
-    // Returns whether a and b have the same component identifier.
     /*
-     * FUNCTION DESCRIPTION HERE
+     * This function, element indices a and b, is used to check if 2 parents are connected by a parent
+     * component identifier. It does so by invoking find() for a and b, and seeing if there values match. RETURNS true
+     * if the parent component identifiers of a and b match, and false otherwise.
      */
 
     bool connected(int a, int b) {
         return find(a) == find(b);
-    }
+    } // connected()
 
-    // Returns the number of buildings in x's component.
     /*
-     * FUNCTION DESCRIPTION HERE
+     * This function, given a component index x, is used to count the # of components associated to x. It does so via
+     * iterating through id_, and checking if id[i] == id[x]. Returns an int representing the # of components
+     * associated to x.
      */
 
     int component_size(int x) {
@@ -79,32 +82,28 @@ public:
             }
         }
         return comp_count;
-    }
+    } // component_size()
 
     // Getter Functions for the private variables
-    // Returns the current number of distinct components.
     int component_count() const {
         return component_count_;
-    }
+    } // component_count()
 
-    // Provided read-only inspection interface. Do not modify.
     const vector<int>& ids() const {
         return id_;
-    }
+    } // ids()
 
 private:
     vector<int> id_;
     int component_count_;
-
-    // You may add private helper methods below.
 };
 
-// Weighted Quick Union maintains rooted trees and compresses paths.
 class UnionFind {
 public:
-    // Creates n singleton components identified by 0 through n - 1.
     /*
-     * FUNCTION DESCRIPTION HERE
+     * This constructor, given the number of elements n, constructs a UnionFind object. It does so by initializing
+     * a parent_ vector to a size of n, and creating singleton elements for each n. It also initializes a
+     * component_count size equal to n.
      */
 
     explicit UnionFind(int n)
@@ -112,12 +111,12 @@ public:
         for (int i = 0; i < n; i++) {
             parent_[i] = i;
         }
-    }
+    } // UnionFind()
 
-    // Returns x's root and makes every node on the searched path
-    // point directly to that root.
     /*
-     * FUNCTION DESCRIPTION HERE
+     * This function, given a component index x, is used to find the root element of a component x via recursive
+     * calls. For every element along the path that is not the root, we set its parent to be the root that is found,
+     * thereby performing path compression. RETURNS an int representing the index to the root element for the set.
      */
 
     int find(int x) {
@@ -125,13 +124,14 @@ public:
             return x;
         }
         return parent_[x] = find(parent_[x]);
-    }
+    } // find()
 
-    // Attaches the smaller tree to the larger tree. If sizes tie,
-    // the root with the smaller identifier becomes the parent.
-    // Returns true if a merge occurred, false if already connected.
     /*
-     * FUNCTION DESCRIPTION HERE
+     * This function, element indices a and b, performs a union of the 2 sets, given that a != b.
+     * It does so by finding the root elements of the provided element sets, and sets the parent of the smaller set
+     * to be that of the larger sets root, based on the size_ array. Updates the respective size_ after a union, and
+     * decreases the unique component count by 1 after the union. RETURNS true if a union was performed, and false
+     * otherwise.
      */
 
     bool unite(int a, int b) {
@@ -152,44 +152,41 @@ public:
 
         component_count_--;
         return true;
-    }
+    } // unite()
 
-    // Returns whether a and b have the same representative.
     /*
-     * FUNCTION DESCRIPTION HERE
+     * This function, element indices a and b, is used to check if the elements share the same root element. It does so
+     * via invoking the find() method, and checking if the returned values match each other. RETURNS true if a and b
+     * share the same root element, and false otherwise.
      */
 
     bool connected(int a, int b) {
         return find(a) == find(b);
-    }
+    } // connected()
 
-    // Returns the number of buildings in x's component.
     /*
-     * FUNCTION DESCRIPTION HERE
+     * This function, given an element index x, is used to identify the number of elements associated with the
+     * element x's root element. It does so via finding the root with find(), then querying the size_ array to find
+     * the component count. RETURNS an int representing the component count for the input elements root element.
      */
 
     int component_size(int x) {
         int root_idx = find(x);
         return size_[root_idx];
-    }
+    } // component_size()
 
-    // Returns the current number of distinct components.
-    /*
-     * FUNCTION DESCRIPTION HERE
-     */
-
+    // Getter functions for the private variables
     int component_count() const {
         return component_count_;
-    }
+    } // component_count()
 
-    // Getter Functions for the private variables
     const vector<int>& parents() const {
         return parent_;
-    }
+    } // parents()
 
     const vector<int>& sizes() const {
         return size_;
-    }
+    } // size()
 
 private:
     vector<int> parent_;
