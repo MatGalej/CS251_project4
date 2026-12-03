@@ -22,11 +22,9 @@ public:
     explicit NetworkAnalyzer(int n)
         : groups_(n), graph_(n) {}
 
-    // Adds a directed link u -> v to the graph and merges u and v
-    // in Union-Find, ignoring the direction of the link.
-
     /*
-     * This function, given
+     * This function, given nodes u and v, is used to describe a link in the network. graph_ is used to represent
+     * a directed edge, whereas groups_ represents a undirected edge via unionFind.
      */
 
     void add_link(int u, int v) {
@@ -34,23 +32,33 @@ public:
         groups_.unite(u,v);
     } // add_link()
 
-    // Returns whether u and v belong to the same component when
-    // all communication-link directions are ignored.
-    // Must use UnionFind::connected.
+    /*
+     * This function, given nodes u and v, is used to check if both nodes can reach each other without regard for
+     * direction. It does so via invoking UnionFind::connected(). RETURNS true if u and v can reach each other in the
+     * network, and false otherwise.
+     */
+
     bool weakly_connected(int u, int v) {
         return groups_.connected(u,v);
     } // weakly_connected()
 
-    // Returns whether v is reachable from u by following
-    // directed communication links.
-    // Must use the graph's reachability operation.
+    /*
+     * This function, given nodes u and v, is used to check if both nodes can reach each other *with* regard for
+     * direction. It does so via invoking DirectedGraph::reachable(). RETURNS true if u and v can reach each other
+     * in the network, and false otherwise.
+     */
+
     bool can_reach(int u, int v) const {
         return graph_.reachable(u, v);
     } // can_reach()
 
-    // Returns whether every building can reach every other building
-    // by following directed communication links.
-    // Must take O(n + m) time or better.
+    /*
+     * This function is used to check if all nodes in the network can reach all other nodes in the network. It does so
+     * using the Kosaraju implementation. It does so by running a dfs search on the starting node for the graph (G),
+     * then transposing the graph (G'), and performing dfs. If the visited counts of G and G' equal the # of nodes in
+     * the graph, RETURN true, and false otherwise.
+     */
+
     bool strongly_connected() const {
         vector<int> visited_nodes_G = graph_.dfs(0);
         vector<int> visited_nodes_G_prime = graph_.transpose().dfs(0);
@@ -58,9 +66,13 @@ public:
             && (visited_nodes_G_prime.size() == graph_.vertex_count()));
     } // strongly_connected()
 
-    // Returns the earliest time each building receives an alert
-    // originating from source. Unreachable buildings have time -1.
-    // Must use BFS and take O(n + m) time.
+    /*
+     * This function, given a source node, is used to check the broadcast time for the network from the source.
+     * It initializes a time vector with all values -1. For each node reachable by bfs, we examine its neighbors, and
+     * if not already visited, assign it a time of the source node time + 1. RETURNS a vector representing the time
+     * for the broadcast to reach the given node from the source.
+     */
+
     vector<int> broadcast_times(int source) const {
         vector<int> reachable_nodes = graph_.bfs(source);
         vector<int> times(graph_.vertex_count(), -1);
@@ -77,10 +89,13 @@ public:
         return times;
     } // broadcast_times()
 
-    // Returns the earliest time each building receives an alert
-    // from any of the simultaneous sources.
-    // Duplicate sources must not affect the result.
-    // Must use multi-source BFS and take O(n + m + k) time.
+    /*
+     * This function, given a source node vector, is used to check the broadcast time to a particular node, given that
+     * the source may be from multiple nodes. Each source is given a time zero and is placed in the queue to process.
+     * Standard bfs is then run from there, and for a non-visited neighboor, assigned a broadcast time of the source
+     * time. RETURNS a vector representing the time for the broadcast to reach the given node from the source.
+     */
+
     vector<int> multi_source_broadcast(
         const vector<int>& sources) const {
         vector<int> times(graph_.vertex_count(), -1);
