@@ -62,12 +62,12 @@ public:
     }
 
     std::size_t size() const { return heap_.size(); }
-
     bool empty() const { return heap_.empty(); }
 
 private:
     std::vector<Node*> heap_;
 
+    // Comparator for the min‑heap (higher == lower priority)
     static bool higher(const Node* a, const Node* b) {
         if (a->freq != b->freq) return a->freq > b->freq;
         return a->minSymbol > b->minSymbol;
@@ -106,7 +106,8 @@ private:
 // -------------------------------------------------------------------------
 class HuffmanCodec {
 public:
-    HuffmanCodec() : root_(nullptr), lastMessageLength_(0), encodedBits_(0) {}
+    HuffmanCodec()
+        : root_(nullptr), lastMessageLength_(0), encodedBits_(0), codebook_(27) {}
 
     ~HuffmanCodec() { clear_tree(); }
 
@@ -115,14 +116,13 @@ public:
     // -----------------------------------------------------------------
     void build(const std::string& text) {
         clear_tree();
-        reset_codebook();
+        std::fill(codebook_.begin(), codebook_.end(), "");
 
         // 1. Count frequencies for the 27 allowed symbols (A‑Z and '_')
         const std::size_t SIGMA = 27;
         std::vector<std::size_t> freq(SIGMA, 0);
         for (char ch : text) {
-            std::size_t idx = symbol_index(ch);
-            ++freq[idx];
+            ++freq[symbol_index(ch)];
         }
 
         // 2. Create leaf nodes and push them onto the heap
@@ -136,44 +136,42 @@ public:
             heap.push(leaf);
         }
 
-        // Edge case: empty input should never happen (handout guarantees non‑empty)
-        // Edge case: single distinct symbol – the heap already contains one node.
+        // Edge case: single distinct symbol – heap already has one node.
         if (heap.size() == 1) {
             root_ = heap.pop();
         } else {
             // 3. Repeatedly combine two smallest nodes
             while (heap.size() > 1) {
-                Node* a = heap.pop();   // smaller (or tie‑broken)
+                Node* a = heap.pop();   // smallest (or tie‑broken)
                 Node* b = heap.pop();   // second smallest
-                // According to the spec, the first extracted node becomes LEFT (bit 0)
+                // First extracted node becomes left child (bit 0)
                 Node* parent = new Node(a, b);
                 heap.push(parent);
             }
             root_ = heap.pop(); // final root
         }
 
-        // 4. Build codebook (symbol → binary string)
+        // 4. Build the codebook (symbol → binary string)
         if (root_) {
             if (root_->left == nullptr && root_->right == nullptr) {
                 // Single‑symbol tree – assign code "0"
-                codebook_[root_->symbol] = "0";
+                codebook_[symbol_index(root_->symbol)] = "0";
                 encodedBits_ = static_cast<std::size_t>(text.size()) * 1;
             } else {
                 std::string path;
                 dfs_build_codes(root_, path);
-                // Compute encoded bits based on frequencies and code lengths
+                // Compute total encoded bits using frequencies and code lengths
                 encodedBits_ = 0;
                 for (std::size_t i = 0; i < SIGMA; ++i) {
                     if (freq[i] == 0) continue;
-                    char sym = index_symbol(i);
-                    encodedBits_ += freq[i] * codebook_[sym].size();
+                    encodedBits_ += freq[i] * codebook_[i].size();
                 }
             }
         }
 
         lastMessageLength_ = text.size();
 
-        // Output as required
+        // Required output
         std::cout << "BUILT symbols=" << distinct
                   << " length=" << text.size() << "\n";
     }
@@ -184,20 +182,21 @@ public:
     void print_codes() const {
         std::size_t distinct = 0;
         for (char c = 'A'; c <= 'Z'; ++c) {
-            if (codebook_.count(c)) ++distinct;
+            if (!codebook_[symbol_index(c)].empty()) ++distinct;
         }
-        if (codebook_.count('_')) ++distinct;
+        if (!codebook_[symbol_index('_')].empty()) ++distinct;
 
         std::cout << "CODES " << distinct << "\n";
+
         // Output in increasing ASCII order
         for (char c = 'A'; c <= 'Z'; ++c) {
-            auto it = codebook_.find(c);
-            if (it != codebook_.end())
-                std::cout << c << " " << it->second << "\n";
+            const std::string& code = codebook_[symbol_index(c)];
+            if (!code.empty())
+                std::cout << c << " " << code << "\n";
         }
-        auto itUnd = codebook_.find('_');
-        if (itUnd != codebook_.end())
-            std::cout << '_' << " " << itUnd->second << "\n";
+        const std::string& underscoreCode = codebook_[symbol_index('_')];
+        if (!underscoreCode.empty())
+            std::cout << '_' << " " << underscoreCode << "\n";
     }
 
     // -----------------------------------------------------------------
@@ -205,9 +204,9 @@ public:
     // -----------------------------------------------------------------
     void encode(const std::string& text) const {
         std::string bits;
-        bits.reserve(text.size() * 4); // rough reservation
+        bits.reserve(text.size() * 4); // heuristic reservation
         for (char ch : text) {
-            bits += codebook_.at(ch);
+            bits += codebook_[symbol_index(ch)];
         }
         std::cout << "ENCODED " << bits << "\n";
     }
@@ -218,12 +217,11 @@ public:
     void decode(const std::string& bits) const {
         std::string result;
         if (!root_) {
-            // No tree – should never happen because BUILD is guaranteed before.
             std::cout << "DECODED \n";
             return;
         }
 
-        // Special case: single‑symbol tree (root is a leaf)
+        // Single‑symbol tree (root is a leaf)
         if (root_->left == nullptr && root_->right == nullptr) {
             result.assign(bits.size(), root_->symbol);
             std::cout << "DECODED " << result << "\n";
@@ -233,7 +231,6 @@ public:
         const Node* cur = root_;
         for (char b : bits) {
             cur = (b == '0') ? cur->left : cur->right;
-            // When we reach a leaf, output the symbol and restart from root
             if (cur->left == nullptr && cur->right == nullptr) {
                 result.push_back(cur->symbol);
                 cur = root_;
@@ -253,10 +250,9 @@ public:
 
 private:
     Node* root_;
-    std::size_t lastMessageLength_; // length of the most recent BUILD text
-    std::size_t encodedBits_;       // total bits after encoding that text
-    std::vector<std::pair<char, std::string>> codeVec_; // not used directly
-    std::unordered_map<char, std::string> codebook_;   // symbol → code
+    std::size_t lastMessageLength_;          // length of the most recent BUILD text
+    std::size_t encodedBits_;                // total bits after encoding that text
+    std::vector<std::string> codebook_;      // index 0‑25 = A‑Z, 26 = '_' (code strings)
 
     // Helper: delete the current tree recursively.
     void clear_tree() {
@@ -271,25 +267,20 @@ private:
         delete n;
     }
 
-    // Helper: reset the codebook.
-    void reset_codebook() {
-        codebook_.clear();
-    }
-
     // DFS to fill the codebook.
     void dfs_build_codes(Node* n, std::string& path) {
         if (!n) return;
         if (n->left == nullptr && n->right == nullptr) {
-            // Leaf
-            codebook_[n->symbol] = path;
+            // Leaf – store the path as the code for this symbol
+            codebook_[symbol_index(n->symbol)] = path;
             return;
         }
-        // left -> add '0'
+        // Left child → add '0'
         path.push_back('0');
         dfs_build_codes(n->left, path);
         path.pop_back();
 
-        // right -> add '1'
+        // Right child → add '1'
         path.push_back('1');
         dfs_build_codes(n->right, path);
         path.pop_back();
@@ -297,14 +288,12 @@ private:
 
     // Convert a character to an index (0‑25 for A‑Z, 26 for '_')
     static std::size_t symbol_index(char c) {
-        if (c == '_') return 26;
-        return static_cast<std::size_t>(c - 'A');
+        return (c == '_') ? 26u : static_cast<std::size_t>(c - 'A');
     }
 
     // Convert an index back to its character.
     static char index_symbol(std::size_t idx) {
-        if (idx == 26) return '_';
-        return static_cast<char>('A' + idx);
+        return (idx == 26) ? '_' : static_cast<char>('A' + idx);
     }
 };
 
@@ -318,7 +307,7 @@ int main() {
     int q;
     if (!(std::cin >> q)) return 0;
     std::string dummy;
-    std::getline(std::cin, dummy); // consume end of line after q
+    std::getline(std::cin, dummy); // consume newline after q
 
     HuffmanCodec codec;
 
@@ -326,14 +315,16 @@ int main() {
         std::string line;
         std::getline(std::cin, line);
         if (line.empty()) {
-            --i; // skip empty lines (should not happen)
+            --i;               // ignore stray blank lines
             continue;
         }
 
         // Split command and argument
         std::size_t spacePos = line.find(' ');
-        std::string cmd = (spacePos == std::string::npos) ? line : line.substr(0, spacePos);
-        std::string arg = (spacePos == std::string::npos) ? "" : line.substr(spacePos + 1);
+        std::string cmd = (spacePos == std::string::npos) ? line
+                                                          : line.substr(0, spacePos);
+        std::string arg = (spacePos == std::string::npos) ? ""
+                                                          : line.substr(spacePos + 1);
 
         if (cmd == "BUILD") {
             codec.build(arg);
@@ -346,7 +337,7 @@ int main() {
         } else if (cmd == "STATS") {
             codec.stats();
         }
-        // No other commands exist for part 4.
+        // No other commands exist for Part 4.
     }
 
     return 0;
